@@ -1,0 +1,24 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local logs and secrets
+*.log
+*.log.*
+token
+upstream.key
+*.key
+*.pem
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local trials and benchmark data
+bench-data/
+trial-*/
+.opencode/

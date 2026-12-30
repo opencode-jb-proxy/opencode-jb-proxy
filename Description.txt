@@ -1,0 +1,1 @@
+Install opencode-jb-proxy - OpenCode plugin: selective local refusal-retry proxy with a separate opt-in provider (Vercel DeepSeek by default)

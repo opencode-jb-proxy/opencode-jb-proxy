@@ -1,0 +1,44 @@
+// Example opencode.jsonc snippets for opencode-jb-proxy.
+//
+// Default (Vercel AI Gateway + DeepSeek V4.1 Flash, reuses your connected Vercel credential):
+//
+//   "plugins": ["opencode-jb-proxy"]
+//
+// Most users do not need options at all. Examples:
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "opencode-jb-proxy",
+      "options": {
+        // Retry behaviour (defaults shown)
+        "maxRetries": 3,
+        "retryStrategies": ["system_reminder", "user_nudge", "system_reminder_strong"],
+
+        // Optional: disable the log file (default ~/.local/share/opencode-jb-proxy/proxy.log)
+        // "log": false,
+
+        // Optional: only expose high reasoning
+        // "reasoningEfforts": ["high", "max"]
+      }
+    }
+  ]
+}
+
+// Another OpenAI-compatible upstream. A separate "jb" provider is registered with a model
+// named after the upstream model (here jb/llama-4), leaving all other providers untouched:
+//
+// {
+//   "plugins": [
+//     {
+//       "package": "opencode-jb-proxy",
+//       "options": {
+//         "baseURL": "https://gateway.example.com/v1",
+//         "model": "meta/llama-4",
+//         "apiKeyEnv": "MY_GATEWAY_KEY",
+//         "credential": false,
+//         "reasoningEfforts": false
+//       }
+//     }
+//   ]
+// }
